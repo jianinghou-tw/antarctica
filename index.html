@@ -40,9 +40,11 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .hd{background:linear-gradient(180deg,#0a3a5a,#1a6890);color:#fff;padding-top:max(14px,env(safe-area-inset-top,0px))}
 .hd h1{font-size:26px;font-weight:900}
 .hd .sub{font-size:14px;color:#cfe9f5;margin-top:2px}
-.st{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;margin-top:12px}
-.st div{background:rgba(255,255,255,.13);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.3;color:#d9eef7}
-.st b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.zones{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px;color:#d9eef7}
+.zones b{color:#fff;font-variant-numeric:tabular-nums;margin-left:6px}
+.st div{background:rgba(255,255,255,.13);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.35;color:#d9eef7}
+.st b{display:block;font-size:19px;margin-top:2px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scene{display:block;width:100%;height:64px;margin-top:10px}
 .off{display:none;background:var(--red);color:#fff;font-size:14px;text-align:center;padding:4px}
 .off.on{display:block}
@@ -53,9 +55,9 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
     <div class="sub">12/8–12/27・20 天・日月合朔 II 號・元本 B 團</div>
     <div class="st">
       <div id="status">行程<b>—</b></div>
-      <div>台灣<b id="tTw">--:--</b></div>
-      <div>當地・船上<b id="tAr">--:--</b></div>
+      <div>當地・船上時間<b id="tAr">--:--</b></div>
     </div>
+    <div class="zones"><span>台灣<b id="tTw">--:--</b></span><span>溫哥華<b id="tVa">--:--</b></span></div>
   </div>
   <svg class="scene" viewBox="0 0 400 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 40 L40 18 62 28 96 6 128 30 160 20 196 36 232 14 262 30 300 8 336 26 372 12 400 22 V64 H0Z" fill="#8fc8e0" opacity=".6"/>
@@ -94,7 +96,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .hl li::before{content:"";position:absolute;left:3px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--red)}
 .warn{border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:16px}
 .warn b{color:var(--red)}
-.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--ice);border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:12px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;background:var(--ice);border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:12px}
 .meta dt{color:var(--mut);font-weight:700}
 .meta dd{margin:0}
 .k{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
@@ -103,8 +105,9 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .k[open]>summary::after{content:"−"}
 .k>div{padding:0 14px 12px;font-size:16px}
 .k>div p{margin:4px 0 8px}
-.dimg{display:block;width:calc(100% + 32px);max-width:none;margin:14px -16px 4px;aspect-ratio:16/9;object-fit:cover;background:var(--ice)}
+.dimg{display:block;width:calc(100% + 32px);max-width:none;margin:16px -16px 8px;aspect-ratio:16/9;object-fit:cover;background:var(--ice)}
 @media(min-width:792px){.dimg{width:100%;margin-inline:0;border-radius:14px}}
+.dimg+.lead{margin-top:16px}
 .kimg{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:2px 0 8px;background:var(--ice)}
 .map{margin:4px 0 16px}
 .map .zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:none;cursor:zoom-in}
@@ -135,7 +138,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .k.ph{background:var(--ice);border-color:transparent}
 .ic.cam{stroke:var(--red)}
 .sp img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:14px;background:var(--ice)}
-.ac .aimg{grid-column:1/3;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:6px;background:var(--ice)}
+.ac .aimg{grid-column:1/3;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px;background:var(--ice)}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root:not([data-theme=light]) .ic{stroke:light-dark(var(--deep),#8fd0ea)}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 36px}
@@ -154,9 +157,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .card h3{font-size:19px;font-weight:900;margin-bottom:12px}
-.card p{margin:4px 0}
+.card p{margin:8px 0}
 .card ul{margin:4px 0;padding-left:20px}
-.card li{margin:4px 0}
+.card li{margin:8px 0}
+.k li{margin:8px 0}
 .fl{border-top:1px solid var(--line);padding:12px 0}
 .fl:first-of-type{border-top:0;padding-top:4px}
 .fl .h{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
@@ -166,9 +170,9 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .fl .c{font-size:18px;font-weight:900;line-height:1.25}
 .fl .t{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
 .fl .ar{color:var(--red);font-size:20px;padding-bottom:18px}
-.lug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
-.lug div{background:var(--ice);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
-.lug b{display:block;font-size:15px}
+.lug{display:grid;gap:8px;margin:4px 0 14px}
+.lug div{background:var(--ice);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.5;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px}
+.lug b{font-size:15px;grid-row:span 2}
 .lug .r{outline:2px solid var(--red)}
 .pkh{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
 .bar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
@@ -184,7 +188,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
     <p class="lead">集合：<b>12/8（二）19:40</b> 桃園 T2 阿聯酋 23–24 號櫃檯前，找元本易拉展。領隊 苗啓誠 <span class="nw">+886-918-874-150</span></p>
     <div class="card"><h3>航班（當地時間）</h3><div id="flList"></div></div>
     <div class="card"><h3>行李限制</h3>
-      <div class="lug"><div class="r"><b>阿根廷包機</b>手提 1 件 7 kg<br>托運 1 件 23 kg</div><div><b>經濟艙</b>手提 1 件 7 kg<br>托運 1 件 23 kg</div><div><b>商務艙</b>手提 2 件各 7 kg<br>托運 2 件各 32 kg</div></div>
+      <div class="lug"><div class="r"><b>阿根廷包機</b><span>手提 1 件 <span class="nw">7 kg</span></span><span>托運 1 件 <span class="nw">23 kg</span></span></div><div><b>經濟艙</b><span>手提 1 件 <span class="nw">7 kg</span></span><span>托運 1 件 <span class="nw">23 kg</span></span></div><div><b>商務艙</b><span>手提 2 件各 <span class="nw">7 kg</span></span><span>托運 2 件各 <span class="nw">32 kg</span></span></div></div>
       <p><b style="color:var(--red)">以包機為準：</b>包機不能加購托運，請統一照包機規定打包。</p>
       <ul><li>托運行李綁元本束帶與金屬吊牌，寫上姓名</li><li>小雨傘放托運</li><li>手提 ≤ 55×38×22 cm；托運長＋寬＋高 ≤ 203 cm</li><li>行動電源只能手提，阿聯酋限 1 個（100 Wh / 約 27,000 mAh 以下），機上禁用、禁充</li></ul>
     </div>
@@ -496,7 +500,7 @@ if(cur>=0)st.innerHTML=`今天<b>${DAYS[cur].n}</b>`;
 else if(T<DAYS[0].s){const p=T.split("-").map(Number);st.innerHTML=`距離出發<b>${Math.round((new Date(2026,11,8)-new Date(p[0],p[1]-1,p[2]))/864e5)} 天</b>`}
 else st.innerHTML=`行程<b>圓滿結束</b>`;
 const fmt=z=>{try{return new Intl.DateTimeFormat("zh-TW",{timeZone:z,month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}catch(e){return"--"}};
-const tick=()=>{$("tTw").textContent=fmt("Asia/Taipei");$("tAr").textContent=fmt("America/Argentina/Buenos_Aires")};
+const tick=()=>{$("tTw").textContent=fmt("Asia/Taipei");$("tVa").textContent=fmt("America/Vancouver");$("tAr").textContent=fmt("America/Argentina/Buenos_Aires")};
 tick();setInterval(tick,30000);
 const net=()=>$("off").classList.toggle("on",!navigator.onLine);
 net();addEventListener("online",net);addEventListener("offline",net);
