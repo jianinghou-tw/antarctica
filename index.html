@@ -41,7 +41,8 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .hd h1{font-size:26px;font-weight:900}
 .hd .sub{font-size:14px;color:#cfe9f5;margin-top:2px}
 .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.zones{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px;color:#d9eef7}
+.zones{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-top:12px;font-size:16px;color:#d9eef7}
+.zones i{font-style:normal;color:#8fbcd4;margin:0 14px}
 .zones b{color:#fff;font-variant-numeric:tabular-nums;margin-left:6px}
 .st div{background:rgba(255,255,255,.13);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.35;color:#d9eef7}
 .st b{display:block;font-size:19px;margin-top:2px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -57,7 +58,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
       <div id="status">行程<b>—</b></div>
       <div>當地・船上時間<b id="tAr">--:--</b></div>
     </div>
-    <div class="zones"><span>台灣<b id="tTw">--:--</b></span><span>溫哥華<b id="tVa">--:--</b></span></div>
+    <div class="zones"><span>台灣<b id="tTw">--:--</b></span><i aria-hidden="true">|</i><span>溫哥華<b id="tVa">--:--</b></span></div>
   </div>
   <svg class="scene" viewBox="0 0 400 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 40 L40 18 62 28 96 6 128 30 160 20 196 36 232 14 262 30 300 8 336 26 372 12 400 22 V64 H0Z" fill="#8fc8e0" opacity=".6"/>
@@ -144,6 +145,8 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 36px}
 .nav button{min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:14px 16px;text-align:left;line-height:1.4}
 .nav small{margin-bottom:4px}
+.nav b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav span{display:block;font-size:15px;color:var(--mut)}
 .nav button:last-child{text-align:right}
 .nav small{display:block;color:var(--mut);font-size:13px}
 .nav button:disabled{opacity:.35}
@@ -226,10 +229,9 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </section>
 
 <style>
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
-.seg button{min-height:50px;border:2px solid light-dark(var(--deep),#5b8dab);border-radius:12px;background:var(--card);color:light-dark(var(--deep),#cfe9f5);cursor:pointer;font-weight:700;font-size:17px}
-.seg button[aria-pressed=true]{background:light-dark(var(--deep),#1d6c93);border-color:light-dark(var(--deep),#1d6c93);color:#fff}
-.seg button[aria-pressed=true]::before{content:"✓ "}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid light-dark(var(--deep),#5b8dab);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.seg button{min-height:48px;border:0;border-radius:0;background:var(--card);color:light-dark(var(--deep),#cfe9f5);cursor:pointer;font-weight:700;font-size:17px}
+.seg button[aria-pressed=true]{background:light-dark(var(--deep),#1d6c93);color:#fff}
 .flt{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}
 #spTips{margin-bottom:16px}
 .flt button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
@@ -436,7 +438,7 @@ const wk=s=>{const p=s.split("-").map(Number);return "日一二三四五六"[new
 const cur=DAYS.findIndex(d=>T>=d.s&&T<=d.e);
 let sel=cur>=0?cur:(T>DAYS[DAYS.length-1].e?DAYS.length-1:0);
 try{const v=+sessionStorage.getItem("ant-day");if(sessionStorage.getItem("ant-day")!==null&&v>=0&&v<DAYS.length)sel=v}catch(e){}
-const dl=d=>d.s===d.e?md(d.s):md(d.s)+"–"+md(d.e).split("/")[1];
+const dl=d=>d.s===d.e?md(d.s):md(d.s)+"~"+md(d.e).split("/")[1];
 
 $("strip").innerHTML=DAYS.map((d,i)=>`<button type="button" data-i="${i}" class="${i===cur?"td":""}"><b>${dl(d)}</b><small>${i===cur?"今天":PL[i]}</small></button>`).join("");
 const mapCard=m=>{if(!m)return"";const b=MAPS.bases[m.b];return `<figure class="map"><button type="button" class="zoom zmap" aria-label="放大地圖"><svg viewBox="${b.vb}" role="img" aria-label="${m.cap}"><rect width="100%" height="100%" class="sea"/><path class="grat" d="${b.grat}"/><path class="land" d="${b.land}"/>${m.o}</svg></button><figcaption>${m.cap}</figcaption></figure>`};
@@ -454,7 +456,7 @@ const showDay=(i,scroll)=>{
   <dl class="meta"><dt>早餐</dt><dd>${d.m[0]}</dd><dt>午餐</dt><dd>${d.m[1]}</dd><dt>晚餐</dt><dd>${d.m[2]}</dd><dt>住宿</dt><dd>${d.h}</dd></dl>
   ${d.k.map(k=>`<details class="k"><summary>${BULB}${k[0]}</summary><div>${KIMG[k[0]]?`<img class="kimg" src="${KIMG[k[0]]}.webp" alt="" loading="lazy">`:""}${k[1]}</div></details>`).join("")}
   ${(PH[i]||[]).map(k=>`<details class="k ph"><summary>${CAM}${k[0]}</summary><div>${k[1]}</div></details>`).join("")}
-  <div class="nav"><button type="button" data-go="${i-1}" ${p?"":"disabled"}><small>‹ 前一天</small>${p?dl(p)+" "+PL[i-1]:"—"}</button><button type="button" data-go="${i+1}" ${n?"":"disabled"}><small>後一天 ›</small>${n?dl(n)+" "+PL[i+1]:"—"}</button></div>`;
+  <div class="nav"><button type="button" data-go="${i-1}" ${p?"":"disabled"}><small>‹ 前一天</small>${p?`<b>${dl(p)}</b><span>${PL[i-1]}</span>`:"—"}</button><button type="button" data-go="${i+1}" ${n?"":"disabled"}><small>後一天 ›</small>${n?`<b>${dl(n)}</b><span>${PL[i+1]}</span>`:"—"}</button></div>`;
   for(const b of $("strip").children)b.setAttribute("aria-current",b.dataset.i==i);
   const b=$("strip").children[i];
   b.scrollIntoView({block:"nearest",inline:"center"});
