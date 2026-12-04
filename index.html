@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a3a5a">
+<title>南極圓夢之旅</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="南極之旅">
+<style>
+/* VOICE everyday travel companion, calm and legible for parents reading on a phone at sea
+   IDEA a pocket expedition field book: one day per page, flip with arrows, tabs like a ring binder
+   PICTURE a slim polar horizon band with the ship, then the day strip as the route of stops
+   COLOUR white / deep glacier blue / parka red; night = the same at polar dusk
+   TYPE Noto Sans TC 900 titles, 17px body for older eyes; system CJK fallback for offline
+   LAYOUT phone first: compact header, bottom tab bar, one view at a time; desktop keeps a 760px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a27);--ink:light-dark(#0b2536,#e6f2f8);--mut:light-dark(#4d6878,#a3bccb);--deep:#0a3a5a;--ice:light-dark(#e6f4fa,#0f2d40);--line:light-dark(#d3e5ee,#1f4560);--red:#e2381f;--card:light-dark(#ffffff,#0c2435);--tab:72px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,h4{line-height:1.2;margin:0;text-wrap:balance}
+.pad{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.col{max-width:760px;margin:0 auto}
+.nw{white-space:nowrap}
+button{font:inherit;color:inherit}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:linear-gradient(180deg,#0a3a5a,#1a6890);color:#fff;padding-top:max(14px,env(safe-area-inset-top,0px))}
+.hd h1{font-size:26px;font-weight:900}
+.hd .sub{font-size:14px;color:#cfe9f5;margin-top:2px}
+.st{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;margin-top:12px}
+.st div{background:rgba(255,255,255,.13);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.3;color:#d9eef7}
+.st b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scene{display:block;width:100%;height:64px;margin-top:10px}
+.off{display:none;background:var(--red);color:#fff;font-size:14px;text-align:center;padding:4px}
+.off.on{display:block}
+</style>
+<header class="hd">
+  <div class="pad col">
+    <h1>南極圓夢之旅</h1>
+    <div class="sub">12/8–12/27・20 天・日月合朔 II 號・元本 B 團</div>
+    <div class="st">
+      <div id="status">行程<b>—</b></div>
+      <div>台灣<b id="tTw">--:--</b></div>
+      <div>當地・船上<b id="tAr">--:--</b></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 400 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 40 L40 18 62 28 96 6 128 30 160 20 196 36 232 14 262 30 300 8 336 26 372 12 400 22 V64 H0Z" fill="#8fc8e0" opacity=".6"/>
+    <path d="M0 50 L50 26 78 36 120 18 150 44Z" fill="#f5fbfe"/><path d="M120 18 L150 44 128 46Z" fill="#b5dbeb"/>
+    <path d="M270 52 L318 24 344 34 380 16 400 30 V54Z" fill="#f5fbfe"/><path d="M380 16 L400 30 388 34Z" fill="#b5dbeb"/>
+    <rect y="48" width="400" height="16" fill="#e8f6fc"/>
+    <g transform="translate(210 47)"><path d="M-26 0 H26 L19 7 H-21Z" fill="#0b2536"/><path d="M-17 0 V-5 H12 V0Z" fill="#fff"/><path d="M-11 -5 V-9 H6 V-5Z" fill="#fff"/></g>
+    <g fill="#0b2536"><ellipse cx="66" cy="46" rx="2.2" ry="4.5"/><ellipse cx="72" cy="47" rx="2" ry="4"/></g>
+  </svg>
+  <div class="off" id="off">目前離線，內容照常可看</div>
+</header>
+
+<style>
+.view{display:none}
+.view.on{display:block}
+.vt{font-size:26px;font-weight:900;margin:22px 0 4px}
+.lead{color:var(--mut);font-size:15px;margin:0 0 16px}
+.strip{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;min-width:72px;text-align:center;line-height:1.25;cursor:pointer}
+.strip b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.strip small{font-size:13px;color:var(--mut);white-space:nowrap}
+.strip button[aria-current=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.strip button[aria-current=true] small{color:#cfe9f5}
+.strip .td{border-color:var(--red);border-width:2px}
+.dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:18px}
+.dh .d{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dh .w{color:var(--mut);font-weight:700;font-size:15px}
+.pill{font-size:13px;font-weight:700;background:var(--deep);color:#fff;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.pill.r{background:var(--red)}
+.dt{font-size:24px;font-weight:900;margin:6px 0 4px}
+.sum{margin:0 0 10px}
+.hl{list-style:none;padding:0;margin:0 0 12px}
+.hl li{position:relative;padding:8px 0 8px 22px;border-top:1px solid var(--line)}
+.hl li:first-child{border-top:0}
+.hl li::before{content:"";position:absolute;left:3px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.warn{border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:16px}
+.warn b{color:var(--red)}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--ice);border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:12px}
+.meta dt{color:var(--mut);font-weight:700}
+.meta dd{margin:0}
+.k{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+.k>summary{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 14px;font-weight:700}
+.k>summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--red);flex:none}
+.k[open]>summary::after{content:"−"}
+.k>div{padding:0 14px 12px;font-size:16px}
+.k>div p{margin:4px 0 8px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-theme=light]) .ic{stroke:light-dark(var(--deep),#8fd0ea)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 36px}
+.nav button{min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:14px 16px;text-align:left;line-height:1.4}
+.nav small{margin-bottom:4px}
+.nav button:last-child{text-align:right}
+.nav small{display:block;color:var(--mut);font-size:13px}
+.nav button:disabled{opacity:.35}
+</style>
+<main>
+<section class="view" id="v-days" aria-label="每日行程">
+  <nav class="strip" id="strip" aria-label="選擇日期"></nav>
+  <div class="pad col" id="day"></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:19px;font-weight:900;margin-bottom:6px}
+.card p{margin:4px 0}
+.card ul{margin:4px 0;padding-left:20px}
+.card li{margin:4px 0}
+.fl{border-top:1px solid var(--line);padding:12px 0}
+.fl:first-of-type{border-top:0;padding-top:4px}
+.fl .h{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
+.fl .h b{color:var(--ink);font-size:16px}
+.fl .rt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:end;margin-top:4px}
+.fl .rt>div:last-child{text-align:right}
+.fl .c{font-size:18px;font-weight:900;line-height:1.25}
+.fl .t{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
+.fl .ar{color:var(--red);font-size:20px;padding-bottom:18px}
+.lug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.lug div{background:var(--ice);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.lug b{display:block;font-size:15px}
+.lug .r{outline:2px solid var(--red)}
+.pkh{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.pk label{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--line);cursor:pointer}
+.pk input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.pk input:checked+span{color:var(--mut);text-decoration:line-through}
+</style>
+<section class="view" id="v-prep" aria-label="出發準備">
+  <div class="pad col">
+    <h2 class="vt">出發準備</h2>
+    <p class="lead">集合：<b>12/8（二）19:40</b> 桃園 T2 阿聯酋 23–24 號櫃檯前，找元本易拉展。領隊 苗啓誠 <span class="nw">+886-918-874-150</span></p>
+    <div class="card"><h3>航班（當地時間）</h3><div id="flList"></div></div>
+    <div class="card"><h3>行李限制</h3>
+      <div class="lug"><div class="r"><b>阿根廷包機</b>手提 1 件 7 kg<br>托運 1 件 23 kg</div><div><b>經濟艙</b>手提 1 件 7 kg<br>托運 1 件 23 kg</div><div><b>商務艙</b>手提 2 件各 7 kg<br>托運 2 件各 32 kg</div></div>
+      <p><b style="color:var(--red)">以包機為準：</b>包機不能加購托運，請統一照包機規定打包。</p>
+      <ul><li>托運行李綁元本束帶與金屬吊牌，寫上姓名</li><li>小雨傘放托運</li><li>手提 ≤ 55×38×22 cm；托運長＋寬＋高 ≤ 203 cm</li><li>行動電源只能手提，阿聯酋限 1 個（100 Wh / 約 27,000 mAh 以下），機上禁用、禁充</li></ul>
+    </div>
+    <div class="card"><h3>打包清單</h3>
+      <p style="color:var(--mut);font-size:15px">不用自己帶：毛帽、圍脖、防水手套、防潑水長褲（元本提供）；外套、靴子、登山杖（船上提供）。勾選只記在這支手機。</p>
+      <div class="pkh"><b id="pkN" class="nw">0 / 0</b><div class="bar"><i id="pkBar"></i></div><button class="btn" id="pkReset" type="button">清除</button></div>
+      <div class="pk" id="pkList"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;border-top:1px solid var(--line);padding:10px 0}
+.dn:first-of-type{border-top:0;padding-top:2px}
+.dn b{font-size:17px}
+.dn span{font-size:14px;color:var(--mut);white-space:nowrap;text-align:right}
+.dn p{grid-column:1/3;margin:0;font-size:15px}
+.dk{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:16px}
+.dk:first-of-type{border-top:0;padding-top:2px}
+.dk b{background:var(--deep);color:#fff;border-radius:8px;text-align:center;font-size:14px;padding:3px 0;align-self:start;white-space:nowrap}
+.ac h3{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+</style>
+<section class="view" id="v-ship" aria-label="船上生活">
+  <div class="pad col">
+    <h2 class="vt">船上生活</h2>
+    <p class="lead">日月合朔 II 號：全船 114 間套房都有陽台與管家，全包式服務，船上小費已含。房間有熱水壺，可直接用台灣插頭。開放與供餐時間以每日船上公告為準。</p>
+    <div class="card"><h3>探險活動</h3><div id="acts"></div></div>
+    <div class="card"><h3>餐廳與酒吧</h3><div id="dine"></div></div>
+    <div class="card"><h3>每層甲板</h3><div id="deck"></div></div>
+  </div>
+</section>
+
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--ice);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.flt{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+.flt button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.flt button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.sp{border-top:1px solid var(--line);padding:12px 0}
+.sp:first-child{border-top:0}
+.sp h4{font-size:18px;font-weight:900;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sp h4 span{font-size:13px;font-weight:400;background:var(--ice);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.sp .en{font-size:14px;color:var(--mut)}
+.sp p{margin:4px 0 0;font-size:16px}
+</style>
+<section class="view" id="v-south" aria-label="認識南極">
+  <div class="pad col">
+    <h2 class="vt">認識南極</h2>
+    <div class="seg" id="seg"><button type="button" data-s="wild" aria-pressed="true">動物圖鑑</button><button type="button" data-s="know" aria-pressed="false">南極知識</button></div>
+    <div id="wild"><div class="flt" id="flt"></div><div class="card" id="spList"></div></div>
+    <div id="know" hidden></div>
+  </div>
+</section>
+
+<section class="view" id="v-info" aria-label="旅遊須知">
+  <div class="pad col">
+    <h2 class="vt">旅遊須知</h2>
+    <p class="lead">緊急電話建議另外存進手機通訊錄。</p>
+    <div id="infoList"></div>
+    <p class="lead" style="margin-top:20px">內容整理自元本《2026 南極船書》與領隊行前通知。天候、海象可能隨時改變行程，以領隊、探險隊與船上公告為準。</p>
+  </div>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--deep);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 10px rgba(0,0,0,.18)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tab);color:#b9d8e8;text-decoration:none;font-size:13px;font-weight:700}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
+@media(min-width:760px){.tabs{left:50%;right:auto;width:760px;transform:translateX(-50%);border-radius:16px 16px 0 0}}
+</style>
+<nav class="tabs" aria-label="主選單">
+  <a href="#days"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>行程</a>
+  <a href="#prep"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M5 12h14"/></svg>準備</a>
+  <a href="#ship"><svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM6 15V10h10l2 5M9 10V6h4v4"/></svg>船上</a>
+  <a href="#south"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="5" ry="8"/><path d="M9.5 9.5h.01M14.5 9.5h.01M11 12l1 1 1-1"/></svg>南極</a>
+  <a href="#info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>須知</a>
+</nav>
+
+<script>
+{
+const DAYS=[
+{s:"2026-12-08",e:"2026-12-08",n:"Day 1",stop:0,t:"桃園 ✈ 杜拜",sum:"晚上在桃園集合，搭阿聯酋航空夜班機出發。",hl:["19:40 桃園 T2 阿聯酋 23–24 號櫃檯前，找元本易拉展與領隊（我們是【B團】）","先找領隊領夾鏈袋，檢查內容後再去排隊；約 20:00 開櫃","拿到 2 張登機證（台北→杜拜、杜拜→里約），核對姓名並拿回護照","EK367 23:00 起飛，隔天 04:45 抵杜拜"],m:["X","X","機上"],h:"夜宿機上",w:"<b>夾鏈袋與耳機一律隨身，不能托運。</b>行李直掛到里約，貼在登機證背面的行李貼紙不能弄丟。辦完登機後自行過安檢，台灣不再集合，下個集合點在杜拜機場。找不到人請直接打電話給領隊（LINE 通話或手機），不要傳文字。",k:[["夾鏈袋裡有什麼","<p>行李吊牌、阿聯酋電子機票、阿根廷簽證、保險單、SIM 卡（選 eSIM 的人是 QR code 與安裝說明）、導覽耳機與充電線、雙扁轉雙圓的轉接頭、船上房卡吊帶。巴西簽證已經貼在護照上。</p>"],["裝備小叮嚀","<p>防水褲、發熱衣、手套、帽子、脖圍（避免圍巾，容易被風吹走或捲入）。太陽眼鏡與高 SPF 防曬必帶，冰雪反射紫外線很強。個人藥物、暈船藥請隨身。</p>"]]},
+{s:"2026-12-09",e:"2026-12-09",n:"Day 2",stop:1,t:"杜拜 ✈ 里約熱內盧",sum:"杜拜轉機飛往巴西，傍晚抵達里約入住飯店。",hl:["杜拜降落後：不管搭接駁車或走空橋，進入機場主體後在旁邊集合，等領隊會合","轉機時間剛好，依分組快速點名（我們是第二組）","EK247 08:05 杜拜起飛，15:55 抵里約","入境巴西不用填入境表或海關單"],m:["機上","機上","飯店內用"],h:"Sheraton Grand Rio Hotel and Resort",w:"<b>巴西治安較差：</b>穿著低調，名錶、首飾盡量不要帶。",k:[["分組點名","<p>在機場、里約、布宜諾斯艾利斯點名用，跟登船後的活動分組無關。<b>我們是第二組。</b>組長點好人數後告知領隊到齊即可。</p>"],["里約名字的由來","<p>1502 年葡萄牙航海家抵達瓜納巴拉灣，誤以為是大河口，取名「一月的河」Rio de Janeiro。1763 年成為巴西首都；19 世紀初葡萄牙王室為躲拿破崙遷來，一度是歐洲王國的臨時首都。後來首都移到巴西利亞，但里約仍是巴西的文化中心。</p>"]]},
+{s:"2026-12-10",e:"2026-12-10",n:"Day 3",stop:1,t:"里約熱內盧",sum:"上午登基督山看全景，午後市區觀光。",hl:["◎ 基督山（海拔 710 公尺）與基督像","◎ 天梯大教堂（金字塔造型、彩色玻璃窗）"],m:["飯店內用","當地料理","當地料理"],h:"Sheraton Grand Rio Hotel and Resort",k:[["基督像","<p>1931 年落成，高 38 公尺，張開雙臂立在基督山頂，是世界新七大奇蹟之一，也是里約的城市象徵。</p>"],["天梯大教堂","<p>Edgar Fonseca 設計、1979 年完工，外觀像一座大金字塔，內部四面高聳的彩色玻璃從地面延伸到屋頂，是里約現代建築代表作。</p>"]]},
+{s:"2026-12-11",e:"2026-12-11",n:"Day 4",stop:2,t:"里約 ✈ 布宜諾斯艾利斯",sum:"上午搭纜車上麵包山，午後飛往阿根廷首都。",hl:["◎ 麵包山（海拔約 396 公尺，360 度看里約與海灣）","午後搭機前往布宜諾斯艾利斯"],m:["飯店內用","中式料理","機上"],h:"Hilton Buenos Aires",w:"<b>今晚要收大行李：</b>打包好、貼行李標籤，元本會處理送上隔天的包機，今晚到登船前都拿不到托運行李。隨身留好：盥洗包、換洗衣物、藥品、貴重物品，以及一件<b>輕便保暖外套</b>（烏斯懷亞 12 月約 5–10°C，下機到上船前要穿）。",k:[["布宜諾斯艾利斯小史","<p>名字意思是「好空氣」。1536 年西班牙人初建後被焚毀，1580 年重建。19 世紀大量義大利、西班牙、德國移民湧入，帶來咖啡館文化與探戈，被稱為「南美巴黎」。</p>"]]},
+{s:"2026-12-12",e:"2026-12-12",n:"Day 5",stop:3,t:"布宜諾斯艾利斯 ✈ 烏斯懷亞・登船",sum:"清晨搭包機飛「世界最南端城市」，下午登上日月合朔 II 號，經比格爾海峽出航。",hl:["◆ 烏斯懷亞（火地島，通往南極的門戶）","登船、迎賓，航行比格爾海峽"],m:["飯店簡易早餐","自理（請先準備）","郵輪精緻料理"],h:"日月合朔 II 號",w:"<b>午餐自理，請先想好怎麼吃：</b>清晨搭包機、早餐只有飯店簡易餐，抵達後直接登船，中午沒有團體用餐。可以帶些零食，或在機場、烏斯懷亞自行買。<br>第一晚先熟悉船上設施；早點休息、備好暈船藥、多喝水，迎接德瑞克海峽。",k:[["比格爾海峽","<p>位於火地群島之間，連接大西洋與太平洋。名字來自達爾文搭乘的「小獵犬號」(HMS Beagle)。</p>"],["烏斯懷亞天氣","<p>亞極地海洋性氣候，12 月早晚約 6–12°C，風大，請把外套放在隨身包。</p>"]]},
+{s:"2026-12-13",e:"2026-12-14",n:"Day 6–7",stop:4,t:"德瑞克海峽",sum:"兩天海上航行。參加探險說明會、領取極地 Parka，準備登陸。",hl:["探險說明會：Zodiac、直升機、潛水艇、獨木舟、SUP 怎麼報名與運作","每人獲贈 Parka 大衣；船上提供防水靴與共用登山杖","可在甲板或陽台看信天翁、鯨豚"],m:["郵輪","郵輪","郵輪"],h:"日月合朔 II 號",w:"風浪可能很大：暈船藥提前吃、走動抓扶手、少看螢幕多看海平線。暈船藥建議備足來回 4 天份（來回一般約 3 天，到南極後風浪會小很多），船上醫務室拿藥可能要付費。",k:[["德瑞克海峽","<p>位於南美合恩角與南極南設得蘭群島之間，南北寬約 900–950 公里，是世界最寬的海峽，平均深 3,400 公尺。地處「尖叫 60 度」，風暴頻繁，是全球最危險的航道之一；以 16 世紀英國探險家 Francis Drake 命名。</p>"],["南冰洋","<p>環繞南極、大約在南緯 60 度以南的海域。2000 年國際海道測量組織確立為獨立大洋，2021 年國家地理學會也正式承認為世界第五大洋。</p>"],["南極輻合帶與繞極流","<p>輻合帶是冷的南極海與較暖的亞南極海交會的天然界線，寬約 32–48 公里，位於南緯 48–61 度間；冷水下沉、混合上湧，讓這裡富含磷蝦。南極繞極流由西向東環繞南極，是世界最大的洋流，把低緯度的熱擋在外面，使南極終年冰封。航行中跨過輻合帶時，氣溫與海鳥種類會明顯改變。</p>"]]},
+{s:"2026-12-15",e:"2026-12-20",n:"Day 8–13",stop:5,t:"南極半島",sum:"六天探索南極半島：Zodiac 巡航、登岸看企鵝、划獨木舟與 SUP。每天去哪裡依天候冰況決定，以船上公告為準。",hl:["可能造訪：米克爾森港、波塔爾角、奧恩港、富尼爾灣、天堂灣、雅羅群島、夏洛特灣","依顏色分組輪流下船，請留意廣播","天氣許可時挑戰「冰登陸」與「衝南極圈」"],m:["郵輪","郵輪","郵輪"],h:"日月合朔 II 號",w:"登岸前清潔裝備（生物安全）；穿防水保暖層；相機帶防水袋、備用電池；與動物保持距離。",k:[["米克爾森港 Mikkelsen Harbour","<p>丹克群島的天然港灣，曾是捕鯨船停泊地，有阿根廷 D'Hainaut 小屋遺跡。夏季有大群頰帶企鵝在此築巢，岸邊常見海豹。</p>"],["波塔爾角 Portal Point","<p>英國研究基地遺址。登上雪坡可遠望冰川與峽灣，是「真正踏上南極大陸」的經典登陸點。</p>"],["奧恩港 Orne Harbour","<p>被雪峰環抱，可沿山脊步道上到高處俯瞰港灣與冰川，也是看巴布亞企鵝的好地點。</p>"],["富尼爾灣 Fournier Bay","<p>安特衛普島東北側，常有大冰山漂浮，以座頭鯨、小鬚鯨活動頻繁聞名，適合 Zodiac 巡航與攝影。</p>"],["天堂灣・阿米蘭特布朗基地","<p>南極半島最美的港灣之一，冰川直入海灣。阿根廷 Almirante Brown 科研站的紅色建築很醒目，登上後方高處可俯瞰整個灣；常見巴布亞企鵝、威德爾海豹，夏季可能有鯨魚。</p>"],["雅羅群島 Yalour Islands","<p>勒梅爾海峽南端，阿德利企鵝的大型繁殖地，夏季數以萬計。也常見南極燕鷗、海燕與海豹。</p>"],["夏洛特灣 Charlotte Bay","<p>地形開闊，是 Zodiac 巡航與「極地跳水 Polar Plunge」的熱門地點。</p>"],["登岸守則","<p>登岸前後清潔靴子與裝備，不把種子、土壤帶進帶出；不觸摸、不餵食野生動物；動物有優先通行權；不帶走任何石頭或羽毛；跟著探險隊標示的路線走。</p>"],["南極的天氣","<p>12 月南極半島早晚約 0°C 上下，天氣 10 分鐘內就可能翻轉。洋蔥式穿法：排汗內層、保暖中層、防水防風外層（船上 Parka）。</p>"]]},
+{s:"2026-12-21",e:"2026-12-22",n:"Day 14–15",stop:6,t:"德瑞克海峽（回程）",sum:"北返穿越德瑞克海峽。探險隊會有影像回顧與講座，最後一晚告別晚宴。",hl:["航程回顧影片與講座","告別晚宴"],m:["郵輪","郵輪","郵輪"],h:"日月合朔 II 號",w:"暈船藥再備好。<b>下船前一晚（12/22）托運行李會先收走</b>，交由元本送上包機，隔天要用的盥洗包、衣物、藥品請留在隨身包。",k:[]},
+{s:"2026-12-23",e:"2026-12-23",n:"Day 16",stop:7,t:"烏斯懷亞下船 ✈ 布宜諾斯艾利斯",sum:"早上靠港下船，飛回布宜諾斯艾利斯，晚上探戈秀晚宴。",hl:["下船前到櫃台結清船上私人消費","★ 探戈秀晚宴（阿根廷牛排、紅酒）"],m:["郵輪","自理（請先準備）","探戈秀晚宴"],h:"Hilton Buenos Aires",w:"<b>午餐自理，請先想好怎麼吃：</b>下船後要趕飛機，中午沒有團體用餐。可以在船上吃飽一點早餐、帶些零食，或在烏斯懷亞機場、抵達布宜諾斯艾利斯後自行買。<br><b>今晚需穿正式服裝與正式鞋。</b>下船前再檢查護照、充電器、房間保險箱。",k:[["探戈","<p>起源於布宜諾斯艾利斯港口區（博卡一帶），2009 年列入聯合國教科文組織人類非物質文化遺產。</p>"]]},
+{s:"2026-12-24",e:"2026-12-24",n:"Day 17",stop:7,t:"布宜諾斯艾利斯",sum:"「南美巴黎」市區觀光，下午參觀世界最美劇院書店。",hl:["◆ 七九大道與方尖碑、◆ 科隆劇院、◆ 國會大廈","◆ 五月廣場、◆ 玫瑰宮、◆ 市政廳、◎ 大教堂","◆ 博卡區（彩色鐵皮屋、探戈發源地）","★ 百年歌劇院改建的書店（舞台變成咖啡廳）"],m:["飯店內用","當地料理","中式料理"],h:"Hilton Buenos Aires",k:[["景點小知識","<p>七九大道號稱世界最寬的馬路；科隆劇院是世界三大劇院之一，至今仍自製戲服道具；國會廣場上有羅丹的雕像；五月廣場是城市最早的中心，總統府「玫瑰宮」就在旁邊。</p><p>符號說明：◆ 車上導覽、◎ 入內參觀、★ 特別安排。</p>"]]},
+{s:"2026-12-25",e:"2026-12-25",n:"Day 18",stop:8,t:"老虎城・三角洲 ✈ 杜拜",sum:"包船遊巴拉那河三角洲，登小島吃炭烤牛排，下午前往機場。",hl:["沿途經過世界最寬河口拉普拉塔河","★ 包船遊 Delta 三角洲（世界第二大）","★ 小島午餐：阿根廷炭烤牛排與紅酒","EK248 23:00 起飛"],m:["飯店內用","小島炭烤牛排","機上"],h:"夜宿機上",k:[["老虎城 Tigre","<p>位於首都西北約 30 公里，曾是 1940–50 年代貴族的週末度假地。這裡原是美洲豹棲息地，西班牙殖民者誤認成老虎，因而得名。三角洲面積兩萬六千多平方公里，上百座島嶼間交通全靠船。</p>"]]},
+{s:"2026-12-26",e:"2026-12-26",n:"Day 19",stop:8,t:"飛行中・杜拜",sum:"長途飛行與轉機，好好休息。",hl:["12/27 00:35 抵杜拜"],m:["機上","機上","機上"],h:"夜宿機上",k:[]},
+{s:"2026-12-27",e:"2026-12-27",n:"Day 20",stop:9,t:"杜拜 ✈ 台北",sum:"平安回到溫暖的家。",hl:["EK366 03:40 杜拜起飛，15:35 抵桃園"],m:["機上","機上","X"],h:"溫暖的家",w:"不可攜帶肉類入境（最高罰 100 萬元）；回國 21 天內身體不適請就醫並告知旅遊史。",k:[]}
+];
+const KX={
+0:[["夾鏈袋裡有什麼","<p>行李吊牌、阿聯酋電子機票、阿根廷簽證、保險單、SIM 卡（選 eSIM 的人是 QR code 與安裝說明）、導覽耳機與充電線、雙扁轉雙圓轉接頭、船上房卡吊帶。巴西簽證已貼在護照上。</p>"],
+["裝備小叮嚀","<p>防水褲、發熱衣、手套、帽子、脖圍（避免圍巾，容易被風吹走或捲入）。太陽眼鏡與高 SPF 防曬必帶，冰雪反射紫外線很強。個人藥物、暈船藥請隨身。</p>"],
+["杜拜國際機場（DXB）","<p>阿聯酋航空的大本營，國際旅客量長年是全球數一數二。航廈很大，轉機時跟著領隊與「Connections / 轉機」指標走，不要自己先去逛免稅店。</p>"]],
+1:[["分組點名","<p>在機場、里約、布宜諾斯艾利斯點名用，與登船後的活動分組無關。<b>我們是第二組。</b>組長點好人數後告知領隊到齊即可。</p>"],
+["里約名字的由來","<p>1502 年 1 月葡萄牙航海家抵達瓜納巴拉灣，誤以為是大河口，取名「一月的河」Rio de Janeiro。1763 年成為巴西首都；1808 年葡萄牙王室為躲拿破崙遷來，里約一度是整個葡萄牙帝國的首都。1960 年首都移到巴西利亞，但里約仍是巴西的文化與觀光中心。當地人自稱 Carioca。</p>"],
+["我們住的 Leblon 一帶","<p>飯店位在里約南區 Leblon 海灘盡頭，往東依序是 Ipanema、Copacabana 兩大海灘。名曲〈伊帕內瑪姑娘〉（1962）讓 Ipanema 聞名全球，也讓巴薩諾瓦（Bossa Nova）音樂走向世界。Copacabana 海濱步道的黑白波浪地磚，是景觀設計師 Burle Marx 的作品。</p>"],
+["巴西小常識","<p>說葡萄牙語：謝謝是 obrigado（男生說）／obrigada（女生說）。值得一試：黑豆燉肉 feijoada、起司麵包球 pão de queijo、巴西烤肉 churrasco、巴西莓 açaí、瓜拿納汽水 Guaraná。國民調酒 caipirinha 用甘蔗酒 cachaça 加萊姆與糖。</p>"]],
+2:[["基督像","<p>1922 年動工、1931 年落成，由巴西工程師 Heitor da Silva Costa 設計、法國雕刻家 Paul Landowski 塑像。本體為鋼筋混凝土，外層貼滿數百萬片皂石小磚，耐候又不易龜裂。像高 30 公尺、底座 8 公尺，雙臂展開約 28 公尺。因為站在山頂，每年都會被雷擊中好幾次。2007 年獲選世界新七大奇蹟。</p>"],
+["基督山與蒂如卡森林","<p>基督山（Corcovado，意思是「駝背山」）海拔 710 公尺，位於蒂如卡國家公園內。這片森林是 19 世紀因咖啡種植毀林後重新種回來的，如今是世界最大的城市森林之一。山頂常有雲霧，視野要看運氣。</p>"],
+["天梯大教堂","<p>正式名稱是聖塞巴斯蒂安主教座堂，Edgar Fonseca 設計、1979 年完工。圓錐形外觀高約 75 公尺、底部直徑約 106 公尺，可容納約兩萬人站立。內部四道彩色玻璃從地面一路延伸到屋頂十字形天窗，約 64 公尺高。建議走到正中央抬頭看。</p>"]],
+3:[["麵包山","<p>海拔約 396 公尺的花崗岩獨石，因形狀像早年製糖用的圓錐形糖模而得名。纜車 1912 年啟用，是巴西第一條、也是世界最早的觀光纜車之一，分兩段：先到 Urca 山（約 220 公尺）再換車上頂。從山頂可看到基督像、Copacabana 海灘與整個瓜納巴拉灣。</p>"],
+["布宜諾斯艾利斯小史","<p>名字意思是「好空氣」。1536 年西班牙人初建後被原住民攻擊放棄，1580 年重建。1816 年阿根廷宣布獨立；19 世紀末到 20 世紀初大量義大利、西班牙移民湧入，城市照巴黎的樣子規劃大道與建築，因此有「南美巴黎」之稱。當地人自稱 Porteños（港口人）。</p>"],
+["我們住的 Puerto Madero","<p>Hilton 位於馬德羅港，原本是 19 世紀末的舊碼頭，1990 年代改造成餐廳、辦公與住宅區，紅磚倉庫保留至今。白色的「女人橋」Puente de la Mujer 是西班牙建築師 Calatrava 的作品（2001），造型像跳探戈的一對舞者；這區的街道也大多以女性命名。</p>"],
+["阿根廷小常識","<p>說西班牙語：謝謝是 gracias。阿根廷人晚餐吃得很晚，餐廳 20:30 後才熱鬧。必吃：炭烤牛肉 asado 配青醬 chimichurri、烤餡餅 empanada、牛奶焦糖 dulce de leche 與夾心餅 alfajor。紅酒首推門多薩的 Malbec。路上常見人捧著葫蘆杯喝馬黛茶 mate，是全民飲料。</p>"]],
+4:[["烏斯懷亞","<p>火地島省的首府，自稱「世界最南端的城市」。名字來自原住民雅馬納語，意思大約是「向西深入的海灣」。1902–1947 年這裡曾是關重刑犯的監獄城，囚犯參與了早期建城；舊監獄現改為海事與監獄博物館。</p>"],
+["為什麼叫火地島","<p>1520 年麥哲倫船隊經過時，看到岸上原住民燃起的許多火堆與煙，於是稱這裡為「火之地」Tierra del Fuego。當地雅馬納人常年坐獨木舟在海峽間捕魚，船上也會生火保暖。</p>"],
+["比格爾海峽","<p>位於火地群島之間，連接大西洋與太平洋，長約 240 公里。名字來自英國測量船「小獵犬號」HMS Beagle；1833 年達爾文隨第二次航行經過這裡。出港時留意海峽中紅白條紋的 Les Éclaireurs 燈塔，周圍岩石上常有海獅與鸕鶿。</p>"],
+["烏斯懷亞天氣","<p>亞極地海洋性氣候，12 月約 5–12°C，風大、常飄雨，下機到上船這段請把保暖外套放在隨身包。</p>"]],
+5:[["德瑞克海峽","<p>位於南美合恩角與南極南設得蘭群島之間，南北寬約 900–950 公里，是世界最寬的海峽，平均深 3,400 公尺。地處「咆哮 50 度、狂暴 60 度」的西風帶，中間沒有任何陸地阻擋，浪可以一路堆高，是全球最難航行的海域之一。以 16 世紀英國探險家 Francis Drake 命名。</p>"],
+["南冰洋與南緯 60 度","<p>環繞南極、大約在南緯 60 度以南的海域，2000 年被確立為獨立大洋，2021 年國家地理學會也正式承認為世界第五大洋。南緯 60 度也是《南極條約》的界線，過了這條線就進入條約保護區。</p>"],
+["南極輻合帶與繞極流","<p>輻合帶是冷的南極海與較暖的亞南極海交會的天然界線，冷水下沉、混合上湧，讓這裡富含磷蝦。南極繞極流由西向東環繞南極，是世界水量最大的洋流，把北方的熱擋在外面，使南極終年冰封。跨過輻合帶時，氣溫、海水溫度和海鳥種類都會明顯改變。</p>"],
+["信天翁為什麼不用拍翅膀","<p>信天翁利用海面上「越高風越快」的風速差，反覆斜飛升高、再順風滑下，像衝浪一樣獲得能量，可以連續滑翔好幾個小時。德瑞克海峽風大，正是牠們最愛的地方，記得到船尾看。</p>"],
+["白夜","<p>12 月接近南半球夏至，南極半島一帶太陽很晚才落下、很早又升起，夜裡天空也不會全黑。想睡好可以拉上遮光窗簾或戴眼罩。</p>"],
+["暈船小技巧","<p>藥在開船前 30–60 分鐘先吃。待在船的中段、低樓層比較不晃；看遠方海平線，不要盯著手機或書；少量多餐，吃蘇打餅乾，避免空腹與油膩。</p>"]],
+6:[["米克爾森港 Mikkelsen Harbour","<p>位於三一島旁的小港灣，早年是捕鯨船停泊地。登陸點 D'Hainaut 島的岸邊至今散落著巨大的鯨魚骨頭，旁邊有阿根廷的小避難屋。夏季有一群巴布亞企鵝在此築巢，岸邊常見海豹曬太陽。</p>"],
+["波塔爾角 Portal Point","<p>名字的意思是「入口」：當年英國測量隊從這裡上冰原，是登上南極高原的通道。1956 年在此建了一座避難小屋，只用了很短的時間；1996 年被拆下運到福克蘭群島，現在在當地博物館重建展示，原地只剩地基。這裡積雪太厚，沒有企鵝群落，但常有威德爾海豹躺在登陸點附近。這是「真正踏上南極大陸」的經典登陸點。</p>"],
+["奧恩港 Orne Harbour","<p>被高聳雪峰環抱的小港灣，19 世紀末比利時探險隊命名。可以沿陡峭雪坡爬上山脊鞍部，鞍部上有頰帶企鵝的繁殖地，從高處俯瞰港灣與冰川，視野非常開闊。</p>"],
+["富尼爾灣 Fournier Bay","<p>位於安特衛普島東北側，四周是冰川與雪山，灣內常有大冰山。以座頭鯨與小鬚鯨活動頻繁聞名，搭 Zodiac 時注意聽鯨魚換氣的噴氣聲。</p>"],
+["天堂灣・布朗基地","<p>早年捕鯨人覺得這片港灣平靜美麗，取名「天堂」。阿根廷的 Almirante Brown 站以「阿根廷海軍之父」William Brown 上將命名，1951 年設立。1984 年基地醫生為了不必再留下過冬，放火燒了主建築，人員後來被美國船救走送到 Palmer 站；從此改為只在夏季使用。基地後方的小山可以爬上去俯瞰全灣，很多人會從雪坡坐著滑下來。</p>"],
+["雅羅群島 Yalour Islands","<p>位於有名的勒梅爾海峽南端。勒梅爾海峽寬只有約 1.6 公里，兩側峭壁倒映在水面，被稱為「柯達峽谷」。雅羅群島由法國探險家夏古命名，紀念一位阿根廷海軍軍官，是阿德利企鵝在南極半島最北邊的大型繁殖地之一。</p>"],
+["夏洛特灣 Charlotte Bay","<p>地形開闊、常有大小浮冰，是 Zodiac 巡航與「極地跳水 Polar Plunge」的熱門地點，也常見座頭鯨。</p>"],
+["南極圈 66°33′S","<p>南極圈以南，夏至當天太陽整天不落下。「衝南極圈」要看冰況與天候，船長會視情況決定，通過時船上通常會廣播慶祝。</p>"],
+["冰山為什麼是藍色","<p>冰川冰經過長年擠壓，空氣泡被擠出、結構變得很密實，會吸收光裡的紅色，只讓藍光反射出來，所以越老越密的冰越藍。平頂方正的叫「平頂冰山」，來自冰棚；水面上看到的大約只有整座冰山的十分之一。</p>"],
+["企鵝高速公路","<p>雪地上一條條被踩出來的溝，是企鵝往返海邊與巢的固定路線。不要站在或踩在這些路上；企鵝走過來時停下讓牠先過，保持至少 5 公尺距離。</p>"],
+["登岸守則","<p>登岸前後清潔靴子與裝備，不把種子、土壤帶進帶出；不觸摸、不餵食野生動物；動物有優先通行權；不帶走任何石頭、骨頭或羽毛；跟著探險隊標示的路線走。</p>"],
+["南極的天氣","<p>12 月南極半島約 0–5°C，天氣 10 分鐘內就可能翻轉。洋蔥式穿法：排汗內層、保暖中層、防水防風外層（船上 Parka）。</p>"]],
+7:[["回程看什麼","<p>回程再過一次輻合帶，海鳥會從雪鸌、南極燕鷗換回信天翁和各種鸌。天氣好的話到甲板或陽台多待一下，也可能有鯨魚。</p>"],
+["整理照片","<p>趁海上這兩天把照片備份到第二個地方（筆電、另一張記憶卡或另一支手機），回程飛機很長，也方便整理。</p>"]],
+8:[["探戈","<p>19 世紀末誕生於布宜諾斯艾利斯與蒙特維多港口區的移民社區，融合了歐洲、非洲與當地音樂。招牌樂器班多鈕手風琴原本來自德國。1920–30 年代歌手 Carlos Gardel 讓探戈紅遍全世界。2009 年由阿根廷與烏拉圭共同列入聯合國教科文組織人類非物質文化遺產。</p>"],
+["點牛排用語","<p>常見部位：bife de chorizo（沙朗，最受歡迎）、ojo de bife（肋眼）、lomo（菲力）、vacío（腹脅肉）。熟度：jugoso（三分）、a punto（五分）、bien cocido（全熟）。阿根廷牛多為草飼，肉香重、油花少。</p>"]],
+9:[["七九大道與方尖碑","<p>七九大道以 1816 年 7 月 9 日阿根廷獨立日命名，寬約 140 公尺、單向最多 7 線道，號稱世界最寬的大道。白色方尖碑 1936 年為紀念建城 400 週年而建，高 67.5 公尺，是阿根廷足球奪冠時大家聚集慶祝的地方。</p>"],
+["科隆劇院","<p>1908 年啟用，音響效果被公認是世界最好的歌劇院之一，與米蘭史卡拉、巴黎加尼葉歌劇院並列。劇院至今仍在自己的工坊製作布景、戲服與道具。</p>"],
+["國會大廈","<p>1906 年啟用，綠色圓頂高約 80 公尺。前方國會廣場上的〈沉思者〉是羅丹親自監製的原版鑄件之一，也是阿根廷道路里程的零公里起點。</p>"],
+["五月廣場","<p>以 1810 年 5 月的「五月革命」命名，是阿根廷走向獨立的起點，也是城市最早的中心。1977 年起，軍政府時期失蹤者的母親們每週四下午在這裡繞圈抗議，頭上的白頭巾成為廣場地面上的圖案。</p>"],
+["玫瑰宮","<p>總統府，粉紅色外牆的由來有兩種說法：一說 19 世紀用牛血混石灰塗刷，一說薩米恩托總統把敵對兩派的紅色與白色混在一起，象徵團結。電影《阿根廷，別為我哭泣》中裴隆夫人演講的陽台就在這裡。</p>"],
+["市政廳與大教堂","<p>白色的 Cabildo 是殖民時期的市政廳，1810 年五月革命就在這裡決議。對面的主教座堂外觀像希臘神殿，裡面有國父聖馬丁將軍的陵墓，有擲彈兵站崗。教宗方濟各擔任教宗前，就是這座教堂的總主教。</p>"],
+["博卡區","<p>早年熱那亞移民居住的港口區，窮人用船廠剩下的油漆塗鐵皮屋，才有今天彩色的 Caminito 小街，也是探戈的發源地之一。旁邊是博卡青年隊的「糖果盒」球場 La Bombonera，馬拉度納曾在此效力。這區出了觀光街範圍治安較差，請跟緊團體。</p>"],
+["雅典人書店 El Ateneo Grand Splendid","<p>1919 年開幕的 Grand Splendid 劇院，後來改為電影院，2000 年改裝成書店，保留了原本的彩繪天花板、包廂與紅色布幕；舞台變成咖啡廳，可以坐在上面喝咖啡。常被選為世界最美的書店之一。</p>"],
+["平安夜注意","<p>12/24 是平安夜，阿根廷人習慣家人團聚、午夜放煙火。很多商店下午就提早關門，想買紀念品請盡早。</p>"],
+["符號說明","<p>◆ 車上導覽、◎ 入內參觀、★ 特別安排。</p>"]],
+10:[["拉普拉塔河","<p>巴拉那河與烏拉圭河匯流後的大河口，出海處寬約 220 公里，是世界最寬的河口。河水因泥沙呈咖啡色；「Plata」是銀的意思，名字來自早年西班牙人以為上游有銀礦。</p>"],
+["老虎城與三角洲","<p>老虎城曾是 20 世紀初上流社會的度假地，河邊的老虎俱樂部（1912）如今是 Tigre 美術館。名字來自早年這裡常見美洲豹，西班牙人誤認成老虎。三角洲上百座島沒有道路，居民靠船上學、買菜、收垃圾，房子多架高防水。碼頭旁的 Puerto de Frutos 是手工藝市集。</p>"],
+["聖誕節注意","<p>12/25 是聖誕節，城裡多數商店休息，購物請不要排在今天。</p>"]],
+11:[["調時差","<p>回程台灣比當地快 11 小時。飛機上照台灣時間睡覺與吃飯，回台後白天多曬太陽，前幾天別睡太久的午覺。</p>"]],
+12:[["回台入境","<p>肉類產品一律不可帶入（最高罰 100 萬元），水果、植物、種子也禁止。不確定就走紅色通道申報，最多被銷毀、不會受罰。回國 21 天內身體不適請就醫，並告知醫師旅遊史。</p>"]]
+};
+DAYS.forEach((d,i)=>{if(KX[i])d.k=KX[i]});
+const STOPS=[["台北","12/8"],["杜拜","轉機"],["里約","12/9–11"],["布宜諾斯艾利斯","12/11"],["烏斯懷亞","12/12 登船"],["德瑞克海峽","12/13–14"],["南極半島","12/15–20"],["布宜諾斯艾利斯","12/23–25"],["杜拜","轉機"],["台北","12/27"]];
+const SM=[0,1,2,3,4,5,6,5,7,7,7,8,9];
+const FL=[["EK367","桃園 → 杜拜","12/8 23:00","12/9 04:45","飛行 9h45m"],["EK247","杜拜 → 里約熱內盧","12/9 08:05","15:55","飛行 14h50m"],["EK248","布宜諾斯艾利斯 → 杜拜","12/25 23:00","12/27 00:35","飛行 18h35m"],["EK366","杜拜 → 桃園","12/27 03:40","15:35","飛行 7h55m"]];
+const DINE=[["Elements","4","義大利主餐廳，早午晚餐","104"],["Koko's","4","亞洲融合料理，有下沉式座位","47"],["Sushi & Sake Bar","4","壽司吧（預約制）","18"],["Night Market","4","鐵板燒（預約制）","8"],["Chef's Table","4","主廚私宴（邀請制）","10"],["Lumière","5","法式晚餐＋香檳吧（預約制）","35"],["Azure Bar & Café","5","全日輕食、披薩、咖啡、甜點","50"],["Yacht Club","7","牛排與自助、戶外座位","35"],["Scenic Lounge Bar","4","主酒吧，調酒與威士忌",""],["Sky Bar","10","全景酒吧，6 間私人小屋",""]];
+const DECK=[["3","探索中心（換裝、置物櫃）、醫護室、Marina 出入口（潛艇與 Zodiac）"],["4","服務台、Scenic Lounge、劇院（每日說明會）、精品店、Elements、Koko's 等餐廳"],["5","Lumière、Azure、Épicure 廚藝教室、觀景休息室與圖書館、觀景台、套房"],["6","Senses Spa（蒸氣室、桑拿、鹽療）、水療活力池、自助洗衣間、套房"],["7","健身房、瑜伽教室、Yacht Club、駕駛台、套房"],["8–9","直升機機庫與停機坪、套房"],["10","Sky Deck Bar、天空水療池、私人休憩亭"]];
+const ACTS=[["Zodiac 衝鋒艇","含","登岸與巡航的主要交通，可貼近冰山與動物棲地。"],["雙人獨木舟","含","安靜滑行，能聽見冰川碎冰聲，動物常好奇靠近。"],["立式划槳 SUP","含","教練帶領在浮冰間划行，裝備由船上提供。"],["南極跳水 Polar Plunge","含","從船邊跳入冰海，完成後有熱毛巾與熱飲。"],["直升機觀光","自費","Airbus H130-T2 ×2，每架 6 位賓客，從空中看冰河裂縫與冰山。"],["潛水艇 Neptune II","自費","最深約 100 公尺，8 位賓客，360° 透明球艙看冰下生態。"]];
+const SP=[
+["p","巴布亞企鵝","Gentoo Penguin","75–90 cm","頭頂一條寬白帶、嘴角紅色，俗稱「紳士企鵝」。游泳最快，時速可達 36 公里。奧恩港、天堂灣常見。"],
+["p","阿德利企鵝","Adélie Penguin","30–50 cm","臉全黑、白色眼圈。用石子築巢，常偷鄰居石頭。雅羅群島有大型繁殖地。"],
+["p","頰帶企鵝","Chinstrap Penguin","60–70 cm","下巴一條細黑帶像戴頭盔，最好認。膽子大。米克爾森港有大群。"],
+["p","長冠企鵝","Macaroni Penguin","51–77 cm","頭頂有黃色長冠羽，主食磷蝦。易危物種。"],
+["m","座頭鯨","Humpback Whale","11.5–16 m","背有駝峰、胸鰭超長，下潛時常舉起尾鰭。富尼爾灣常見。"],
+["m","南極小鬚鯨","Antarctic Minke Whale","7–11 m","體型最小的鬚鯨之一，背深灰、腹白。"],
+["s","威德爾海豹","Weddell Seal","2.5–3.5 m","體型大、性情溫馴，常躺在固定冰上。"],
+["s","食蟹海豹","Crabeater Seal","約 2.3 m","其實專吃磷蝦，夏天毛色偏白，在冰上滑行時速可達 25 公里。"],
+["s","豹海豹","Leopard Seal","2.8–3 m","喉部有豹紋斑點，頭大嘴寬，是頂級掠食者，會捕企鵝。"],
+["s","南極毛皮海獅","Antarctic Fur Seal","1.4–2 m","有外耳，能用鰭肢在陸上奔跑，約千分之一是金色個體。"],
+["s","南美海獅","South American Sea Lion","1.8–3 m","雄性有濃密鬃毛像獅子，鼻子上翹，多在南美沿岸。"],
+["b","漂泊信天翁","Wandering Albatross","翼展約 3.1 m","翼展最長的鳥，能滑翔數小時不拍翅。德瑞克海峽看。"],
+["b","黑眉信天翁","Black-browed Albatross","翼展 2–2.4 m","眼上一道黑「眉」、黃橙色喙，最常見的信天翁。"],
+["b","南方巨鸌","Giant Petrel","翼展 1.8–2 m","喙上有管狀鼻孔，食腐，遇危險會吐出難聞的油。"],
+["b","花斑鸌","Cape Petrel","翼展 81–91 cm","背上黑白棋盤花紋，常跟船飛。"],
+["b","雪鸌","Snow Petrel","翼展約 80 cm","全身雪白、黑眼黑喙，生活在浮冰與冰川區。"],
+["b","黃蹼洋海燕","Wilson's Storm Petrel","16–18.5 cm","深棕色小鳥，臀部白，貼著海面飛。"],
+["b","棕色賊鷗","Brown Skua","—","褐色大鳥，會偷企鵝蛋；野餐食物也會被叼走。"],
+["b","南極燕鷗","Antarctic Tern","31–38 cm","灰白小鳥，黑頭頂、紅喙，12 月正值繁殖。"],
+["b","藍眼鸕鶿","Blue-eyed Shag","68–76 cm","藍色眼圈與橘色鼻瘤，擅長潛水捕魚。"],
+["b","白鞘嘴鷗","Snowy Sheathbill","約 40 cm","全白、像鴿子，常在企鵝群裡撿食。"],
+["b","銀灰暴風鸌","Southern Fulmar","翼展 114–120 cm","銀灰色，翼尖較深，在南極半島繁殖。"]
+];
+const CAT={all:"全部",p:"企鵝",m:"鯨魚",s:"海豹・海獅",b:"海鳥"};
+const KNOW=[
+["南極洲概況","<p>地球第五大洲，約 1,400 萬平方公里，98% 被平均 1.9 公里厚的冰覆蓋，是最冷、最乾、風最大、平均海拔最高（2,350 公尺）的大陸。沒有常住居民，只有輪班的科學考察人員。</p>"],
+["南極半島","<p>南極洲唯一延伸到南極圈外的陸地，氣候相對溫和、生物最豐富，因此科學考察站多設在這裡。1820 年首次被發現，英國、阿根廷、智利都曾主張主權。</p>"],
+["南極條約","<p>1961 年生效，適用南緯 60 度以南。重點：只用於和平目的、禁止軍事活動與核試驗、科學考察自由並交換資料、凍結所有領土主張、締約國可自由視察各站。</p>"],
+["南極用哪個時區？","<p>經線在南極點交會，理論上任何時區都能用。本次航程從烏斯懷亞出發，統一用<b>阿根廷時間（GMT-3）</b>，比台灣慢 11 小時；巴西里約也一樣慢 11 小時。</p>"],
+["冰登陸與衝南極圈","<p>這是本團希望達成的兩個目標，但要看天候與冰況。南極天氣可能 10 分鐘就完全改變，安全永遠第一，請以平常心看待每一次調整。</p>"]
+];
+const INFO=[
+["離線使用（出發前必做）","<p><b>iPhone：</b>用 Safari 打開網址 → 下方「分享」→「加入主畫面」。<br><b>Android：</b>用 Chrome 打開網址 → 右上角 ⋮ →「加到主畫面」或「安裝應用程式」。</p><p>加好後，在有網路時從桌面圖示點開一次，整個網站就會存進手機。之後沒網路也能看，可以開飛航模式測試一次。</p>"],
+["緊急聯絡","<ul><li>領隊 苗啓誠 <span class='nw'>+886-918-874-150</span></li><li>阿根廷當地：新東方旅行社 <span class='nw'>+54-11-5253-8007</span>；緊急聯絡人 Alicia <span class='nw'>+54-9-11-3059-5759</span></li><li>巴西當地：Liberty Brazil，Carolina <span class='nw'>+55-21-96807-2724</span></li><li>外交部急難救助（全球免付費）<span class='nw'>+886-800-085-095</span></li><li>駐阿根廷台北商務文化辦事處 <span class='nw'>+54-11-5218-2600</span>（Av. de Mayo 654）</li><li>駐巴西台北經濟文化辦事處 <span class='nw'>+55-61-3364-0221</span></li></ul>"],
+["時差","<p>阿根廷、巴西、船上都比台灣<b>慢 11 小時</b>。例：台灣 20:00 = 當地 09:00。頁面頂端有兩地即時時鐘。</p>"],
+["天氣與穿著","<div class='scroll'><table><tr><th>地點</th><th>12 月氣溫</th></tr><tr><td>里約、布宜諾斯艾利斯</td><td class='num'>約 20–30°C</td></tr><tr><td>烏斯懷亞</td><td class='num'>約 5–10°C</td></tr><tr><td>船內</td><td class='num'>約 20°C</td></tr><tr><td>南極戶外</td><td class='num'>約 0–5°C</td></tr></table></div><p>城市與船內：休閒服裝。南極戶外：自備發熱衣褲、刷毛長袖、太陽眼鏡；<b>毛帽、圍脖、防水手套、防潑水長褲由元本提供，外套與靴子由船上提供</b>，登山杖船上也有。另備一套正式服裝與正式鞋（特定餐廳、探戈晚宴）。</p>"],
+["電壓插座","<p>巴西、阿根廷都是 220V。里約飯店多為圓扁同體插座；布宜諾斯艾利斯是 I 型三孔與 C 型雙圓頭；<b>船上可直接用台灣插頭</b>。機場會發每人一個雙扁轉雙圓轉接頭，仍建議帶一顆能同時充多個裝置的萬用轉接頭。</p>"],
+["貨幣與刷卡","<p>船上幾乎用不到現金，巴西、阿根廷當地也以刷卡為主。建議每人帶 1–2 張 VISA 或 Master 信用卡，加上約 <b>300–500 美元現金</b>，多準備美元小鈔給床頭小費。參考匯率：1 USD ≈ 1,496 ARS（阿根廷披索）、≈ 5.37 R$（巴西雷亞爾），以當天為準。</p>"],
+["小費","<p>領隊、司機、導遊、行李、餐廳小費都已含，船上所有小費也已含。<b>要自備的只有里約與布宜諾斯艾利斯飯店的床頭小費：每房每天 2–3 美元。</b>其他需要給小費的場合，領隊會現場提醒。</p>"],
+["網路與 SIM 卡","<p>領隊發的 SIM / eSIM：30 天內共 20GB，可在杜拜、巴西、阿根廷使用。里約、布宜諾斯艾利斯飯店與船上都有 Wi-Fi，到飯店後建議改用 Wi-Fi 省流量。</p>"],
+["導覽耳機","<p>每人一台加充電線，在里約與布宜諾斯艾利斯聽講解用，請放手提行李。遺失或損壞需賠償耳機 NT$3,000、充電線 NT$300（回台時在桃園機場交給耳機公司，捐給慈善團體）。</p>"],
+["飯店與船上備品","<p>都有吹風機、毛巾、洗髮精、沐浴乳。陸地飯店較少提供拖鞋、熱水壺、牙刷牙膏，請自備；船上房間有熱水壺。</p>"],
+["入境","<p>入境巴西與阿根廷都不用填入境表或海關單。</p>"],
+["打電話回台灣","<p>從阿根廷或巴西撥：00 + 886 + 去掉 0 的號碼。例：手機 0921… → 00 886 921…</p>"],
+["安全提醒","<p><b>巴西治安較差，穿著低調，名錶、首飾盡量不帶。</b>護照與貴重物品隨身；不在公共場合露財或點鈔；晚上外出告知領隊；ATM 選明亮、人多的地方；房號不要當陌生人面說出。</p>"],
+["回台入境","<p>肉類產品一律不可帶回（最高罰 100 萬元）；水果、植物、種子也禁止。不確定就走紅色通道申報。電子菸禁止入境。</p>"]
+];
+const PACK=["護照（效期 6 個月以上）","2 張護照大頭照","護照影本存手機","1–2 張信用卡（VISA / Master）","美元現金 300–500，含小鈔","手機＋充電線","行動電源（1 個，手提）","萬用轉接頭","相機＋記憶卡＋備用電池","防水袋 / 夾鏈袋","發熱衣褲","刷毛長袖","厚毛襪","太陽眼鏡","防曬、保濕、護唇膏","暈船藥（4 天份）","常備藥品、OK 繃","個人藥物與保健食品","泳衣（Spa / 跳水）","一套正式服裝","正式鞋","好走的休閒鞋","城市穿的休閒衣物","隨身盥洗包（交行李那兩晚用）","輕便保暖外套（烏斯懷亞）","室內拖鞋","牙刷牙膏","睡衣","小雨傘（放托運）","零食、杯麵（不含肉）","頸枕、眼罩、耳塞","備用眼鏡 / 隱形眼鏡","行李綁元本束帶與吊牌"];
+
+
+const PL=["出發","→里約","里約","→布宜諾斯","登船","德瑞克","南極半島","德瑞克","下船","布宜諾斯","老虎城","飛行","回家"];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();
+const T=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+const md=s=>{const p=s.split("-").map(Number);return p[1]+"/"+p[2]};
+const wk=s=>{const p=s.split("-").map(Number);return "日一二三四五六"[new Date(p[0],p[1]-1,p[2]).getDay()]};
+const cur=DAYS.findIndex(d=>T>=d.s&&T<=d.e);
+let sel=cur>=0?cur:(T>DAYS[DAYS.length-1].e?DAYS.length-1:0);
+try{const v=+sessionStorage.getItem("ant-day");if(sessionStorage.getItem("ant-day")!==null&&v>=0&&v<DAYS.length)sel=v}catch(e){}
+const dl=d=>d.s===d.e?md(d.s):md(d.s)+"–"+md(d.e).split("/")[1];
+
+$("strip").innerHTML=DAYS.map((d,i)=>`<button type="button" data-i="${i}" class="${i===cur?"td":""}"><b>${dl(d)}</b><small>${i===cur?"今天":PL[i]}</small></button>`).join("");
+const showDay=(i,scroll)=>{
+  sel=i;try{sessionStorage.setItem("ant-day",i)}catch(e){}
+  const d=DAYS[i],p=DAYS[i-1],n=DAYS[i+1];
+  const w=d.s===d.e?"週"+wk(d.s):"週"+wk(d.s)+"–"+wk(d.e);
+  $("day").innerHTML=`<div class="dh"><span class="d">${dl(d)}</span><span class="w">${w}</span><span class="pill${i===cur?" r":""}">${i===cur?"今天・":""}${d.n}</span></div>
+  <h2 class="dt">${d.t}</h2><p class="sum">${d.sum}</p>
+  ${d.w?`<div class="warn">${d.w}</div>`:""}
+  <ul class="hl">${d.hl.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <dl class="meta"><dt>早餐</dt><dd>${d.m[0]}</dd><dt>午餐</dt><dd>${d.m[1]}</dd><dt>晚餐</dt><dd>${d.m[2]}</dd><dt>住宿</dt><dd>${d.h}</dd></dl>
+  ${d.k.map(k=>`<details class="k"><summary><svg class="ic" viewBox="0 0 24 24" aria-label="知識"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>${k[0]}</summary><div>${k[1]}</div></details>`).join("")}
+  <div class="nav"><button type="button" data-go="${i-1}" ${p?"":"disabled"}><small>‹ 前一天</small>${p?dl(p)+" "+PL[i-1]:"—"}</button><button type="button" data-go="${i+1}" ${n?"":"disabled"}><small>後一天 ›</small>${n?dl(n)+" "+PL[i+1]:"—"}</button></div>`;
+  for(const b of $("strip").children)b.setAttribute("aria-current",b.dataset.i==i);
+  const b=$("strip").children[i];
+  b.scrollIntoView({block:"nearest",inline:"center"});
+  if(scroll)window.scrollTo({top:$("v-days").offsetTop-0,behavior:"auto"});
+};
+$("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showDay(+b.dataset.i,true)});
+$("day").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)showDay(+b.dataset.go,true)});
+let x0=null,y0=0;
+$("day").addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$("day").addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){const j=sel+(dx<0?1:-1);if(j>=0&&j<DAYS.length)showDay(j,true)}},{passive:true});
+document.addEventListener("keydown",e=>{if(!$("v-days").classList.contains("on"))return;if(e.key==="ArrowRight"&&sel<DAYS.length-1)showDay(sel+1);if(e.key==="ArrowLeft"&&sel>0)showDay(sel-1)});
+
+$("flList").innerHTML=FL.map(f=>{const r=f[1].split(" → "),t3=f[3].includes("/")?f[3]:f[2].split(" ")[0]+" "+f[3];return `<div class="fl"><div class="h"><b>${f[0]}</b><span>${f[4]}</span></div><div class="rt"><div><div class="c">${r[0]}</div><div class="t">${f[2]}</div></div><div class="ar">→</div><div><div class="c">${r[1]}</div><div class="t">${t3}</div></div></div></div>`}).join("");
+$("dine").innerHTML=DINE.map(r=>`<div class="dn"><b>${r[0]}</b><span>Deck ${r[1]}${r[3]?"・"+r[3]+" 席":""}</span><p>${r[2]}</p></div>`).join("");
+$("deck").innerHTML=DECK.map(r=>`<div class="dk"><b>Deck ${r[0]}</b><span>${r[1]}</span></div>`).join("");
+$("acts").innerHTML=ACTS.map(a=>`<div class="dn ac"><b>${a[0]}</b><span style="color:${a[1]==="自費"?"var(--red)":"var(--mut)"}">${a[1]==="自費"?"自費":"船上提供"}</span><p>${a[2]}</p></div>`).join("");
+$("know").innerHTML=KNOW.map(k=>`<details class="k"><summary>${k[0]}</summary><div>${k[1]}</div></details>`).join("");
+$("infoList").innerHTML=INFO.map((k,i)=>`<details class="k"${i<1?" open":""}><summary>${k[0]}</summary><div>${k[1]}</div></details>`).join("");
+
+let cat="all";
+const drawSp=()=>{$("spList").innerHTML=SP.filter(s=>cat==="all"||s[0]===cat).map(s=>`<div class="sp"><h4>${s[1]}<span>${s[3]}</span></h4><div class="en">${s[2]}</div><p>${s[4]}</p></div>`).join("");
+  $("flt").innerHTML=Object.keys(CAT).map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${CAT[c]}</button>`).join("")};
+$("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawSp()}});
+drawSp();
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of $("seg").children)x.setAttribute("aria-pressed",x===b);$("wild").hidden=b.dataset.s!=="wild";$("know").hidden=b.dataset.s!=="know"});
+
+let done={};try{done=JSON.parse(localStorage.getItem("ant-pack2")||"{}")}catch(e){}
+const cnt=()=>{const n=PACK.filter((p,i)=>done[i]).length;$("pkN").textContent=n+" / "+PACK.length;$("pkBar").style.width=(n/PACK.length*100)+"%"};
+const drawPk=()=>{$("pkList").innerHTML=PACK.map((p,i)=>`<label><input type="checkbox" id="pk${i}" ${done[i]?"checked":""}><span>${p}</span></label>`).join("");cnt()};
+const save=()=>{try{localStorage.setItem("ant-pack2",JSON.stringify(done))}catch(e){}};
+$("pkList").addEventListener("change",e=>{done[+e.target.id.slice(2)]=e.target.checked;save();cnt()});
+$("pkReset").addEventListener("click",()=>{done={};save();drawPk()});
+drawPk();
+
+const st=$("status");
+if(cur>=0)st.innerHTML=`今天<b>${DAYS[cur].n}</b>`;
+else if(T<DAYS[0].s){const p=T.split("-").map(Number);st.innerHTML=`距離出發<b>${Math.round((new Date(2026,11,8)-new Date(p[0],p[1]-1,p[2]))/864e5)} 天</b>`}
+else st.innerHTML=`行程<b>圓滿結束</b>`;
+const fmt=z=>{try{return new Intl.DateTimeFormat("zh-TW",{timeZone:z,month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}catch(e){return"--"}};
+const tick=()=>{$("tTw").textContent=fmt("Asia/Taipei");$("tAr").textContent=fmt("America/Argentina/Buenos_Aires")};
+tick();setInterval(tick,30000);
+const net=()=>$("off").classList.toggle("on",!navigator.onLine);
+net();addEventListener("online",net);addEventListener("offline",net);
+
+const VIEWS=["days","prep","ship","south","info"];
+const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"days";
+  for(const n of VIEWS)$("v-"+n).classList.toggle("on",n===v);
+  for(const a of document.querySelectorAll(".tabs a"))a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false");
+  window.scrollTo(0,0)};
+addEventListener("hashchange",route);
+route();showDay(sel);
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
