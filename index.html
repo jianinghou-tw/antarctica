@@ -103,6 +103,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .k[open]>summary::after{content:"−"}
 .k>div{padding:0 14px 12px;font-size:16px}
 .k>div p{margin:4px 0 8px}
+.dimg{display:block;width:calc(100% + 32px);max-width:none;margin:14px -16px 4px;aspect-ratio:16/9;object-fit:cover;background:var(--ice)}
+@media(min-width:792px){.dimg{width:100%;margin-inline:0;border-radius:14px}}
+.kimg{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:2px 0 8px;background:var(--ice)}
+.k.ph{background:var(--ice);border-color:transparent}
+.ic.cam{stroke:var(--red)}
+.sp img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:8px;background:var(--ice)}
+.ac .aimg{grid-column:1/3;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:6px;background:var(--ice)}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root:not([data-theme=light]) .ic{stroke:light-dark(var(--deep),#8fd0ea)}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 36px}
@@ -177,6 +184,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <section class="view" id="v-ship" aria-label="船上生活">
   <div class="pad col">
     <h2 class="vt">船上生活</h2>
+    <img class="dimg" src="s-ship.webp" alt="日月合朔 II 號" loading="lazy">
     <p class="lead">日月合朔 II 號：全船 114 間套房都有陽台與管家，全包式服務，船上小費已含。房間有熱水壺，可直接用台灣插頭。開放與供餐時間以每日船上公告為準。</p>
     <div class="card"><h3>探險活動</h3><div id="acts"></div></div>
     <div class="card"><h3>餐廳與酒吧</h3><div id="dine"></div></div>
@@ -212,7 +220,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
     <h2 class="vt">旅遊須知</h2>
     <p class="lead">緊急電話建議另外存進手機通訊錄。</p>
     <div id="infoList"></div>
-    <p class="lead" style="margin-top:20px">內容整理自元本《2026 南極船書》與領隊行前通知。天候、海象可能隨時改變行程，以領隊、探險隊與船上公告為準。</p>
+    <p class="lead" style="margin-top:20px">內容與照片整理自元本《2026 南極船書》與領隊行前通知。天候、海象可能隨時改變行程，以領隊、探險隊與船上公告為準。</p>
   </div>
 </section>
 </main>
@@ -307,6 +315,21 @@ const KX={
 12:[["回台入境","<p>肉類產品一律不可帶入（最高罰 100 萬元），水果、植物、種子也禁止。不確定就走紅色通道申報，最多被銷毀、不會受罰。回國 21 天內身體不適請就醫，並告知醫師旅遊史。</p>"]]
 };
 DAYS.forEach((d,i)=>{if(KX[i])d.k=KX[i]});
+const DIMG=["d-flight","d-rio-hotel","d-christ","d-copa","d-ship","d-drake","d-peninsula","d-drake2","d-tango","d-obelisco","d-tigre","d-plane",""];
+const KIMG={"天堂灣・布朗基地":"k-brown","米克爾森港 Mikkelsen Harbour":"k-hut","冰山為什麼是藍色":"k-ice","雅典人書店 El Ateneo Grand Splendid":"k-ateneo","企鵝高速公路":"k-pengs","我們住的 Puerto Madero":"k-ba-hotel"};
+const SPIMG={"Gentoo Penguin":"sp-gentoo","Adélie Penguin":"sp-adelie","Chinstrap Penguin":"sp-chin","Macaroni Penguin":"sp-maca","Humpback Whale":"sp-hump","Antarctic Minke Whale":"sp-minke","Weddell Seal":"sp-weddell","Crabeater Seal":"sp-crab","Leopard Seal":"sp-leopard","Antarctic Fur Seal":"sp-fur","South American Sea Lion":"sp-sealion","Wandering Albatross":"sp-wander","Black-browed Albatross":"sp-bb","Giant Petrel":"sp-giant","Cape Petrel":"sp-cape","Snow Petrel":"sp-snow","Wilson's Storm Petrel":"sp-wilson","Brown Skua":"sp-skua","Antarctic Tern":"sp-tern","Blue-eyed Shag":"sp-shag","Snowy Sheathbill":"sp-sheath","Southern Fulmar":"sp-fulmar"};
+const AIMG=["a-zodiac","a-kayak","a-sup","a-plunge","a-heli","a-sub"];
+const PH={
+0:[["出發前的器材準備","<p>記憶卡清空並多帶一兩張；相機電池至少多備兩顆。手機開啟「拍照時保留空間」或先清出容量，20 天會拍很多。夾鏈袋、防水袋、手腕繩一起帶，靠窗座位可以拍雲海和日出。</p>"]],
+2:[["基督像怎麼拍","<p>早上太陽正好照在基督像正面，人也比較少，是拍雕像本身最好的時段；越晚霧霾越重、人越擠。平台很窄，想拍到整座雕像要蹲低、手機轉直拍、切到 0.5x 超廣角，從下往上拍。拍城市全景時，轉身面向麵包山與海灣。</p><p><b>錄影：</b>站穩後慢慢左右平移 10–15 秒，比快速轉一圈好看。</p>"],["天梯大教堂怎麼拍","<p>走到正中央往上拍十字形天窗，用超廣角對準屋頂正中心，四道彩繪玻璃會像光芒一樣放射。玻璃比較亮，點一下玻璃再把亮度稍微往下拉，顏色才不會過曝。</p>"]],
+3:[["麵包山怎麼拍","<p>纜車分兩段，可以拍到另一台纜車懸在空中的畫面。隔著玻璃拍時，鏡頭貼近玻璃、手遮住周圍，就不會拍到反光。山頂是 360 度視野，用手機的「全景」模式，從 Copacabana 一路掃到市區；天氣好時可以用 2–3 倍變焦拍遠方的基督像。</p>"]],
+4:[["比格爾海峽怎麼拍","<p>開船時到外甲板，用縮時攝影（Time-lapse）拍船駛離烏斯懷亞的過程，手機靠在欄杆上固定 5–10 分鐘，效果很好。海峽中的紅白燈塔用變焦拍，岩石上常有海獅與鸕鶿。</p>"]],
+5:[["海上怎麼拍","<p>信天翁常在船尾跟飛，站在船尾用連拍；相機請把快門調到 1/2000 秒以上才拍得清翅膀。浪大時不要靠近外甲板邊緣，可以在陽台或室內隔窗拍浪。海風大、浪花有鹽分，拍完用乾布擦鏡頭。</p>"]],
+6:[["雪地怎麼拍才不會灰灰的","<p>相機看到一大片白，會以為太亮而自動調暗，雪就變成灰色。相機請把曝光補償調到 +1，陽光很強或畫面幾乎都是雪時調到 +2，拍完看螢幕調整到雪是白的。手機拍照時點一下畫面，把旁邊的太陽圖示往上拉，拉到雪看起來是白的就好。</p>"],["電池與起霧","<p>低溫會讓電池很快沒電，備用電池放在外套裡貼近身體的口袋保溫。從外面回到溫暖的船艙時，先把相機裝進夾鏈袋封好，讓它在袋子裡慢慢回溫，水氣才會凝結在袋子外面，不會進到相機裡。在戶外不要換鏡頭，避免雪和濕氣跑進機身。</p>"],["拍企鵝與海豹","<p>保持 5 公尺以上距離，靠變焦拍，不要為了構圖走近或擋到企鵝高速公路。蹲低到企鵝的視線高度拍，畫面會生動很多。企鵝走路、跳水、互相遞石頭的動作很適合錄影；錄的時候不要說話，冰川崩落和企鵝叫聲的原音很珍貴。</p>"],["Zodiac 上怎麼拍","<p>相機和手機都要掛手腕繩，不用時收進防水袋。船會晃，雙手握機、手肘夾緊身體當支架，用連拍提高成功率。看到鯨魚先錄影再說，噴氣、背脊到舉尾鰭通常只有幾秒。</p>"],["空拍機不能飛","<p>國際南極旅遊組織（IAATO）禁止遊客在南極沿岸地區飛空拍機，船上和登陸時都不能用，空拍機可以不用帶。</p>"],["每天備份","<p>每晚回房間把照片備份到第二個地方，例如筆電、另一張記憶卡或另一支手機。船上網路有限，不要指望每天上傳雲端。</p>"]],
+8:[["探戈秀怎麼拍","<p>很多秀場禁止閃光燈，也可能不准錄影，入座後先問服務人員。如果可以拍，關掉閃光燈，舞者轉圈的瞬間用連拍。</p>"]],
+9:[["雅典人書店怎麼拍","<p>最經典的角度在最上層樓座，不要站正中央（大家都排在那裡自拍），稍微偏左或偏右一點，一樣能拍到舞台、紅色布幕與天花板全景。也可以坐在舞台咖啡廳往觀眾席方向拍。</p>"],["博卡區與市區","<p>博卡區彩色房子適合人物照，但手機請握緊、掛繩，不要把相機交給陌生人幫忙拍，請團員互拍。玫瑰宮的粉紅色在下午斜陽下最漂亮。</p>"]],
+10:[["三角洲船上怎麼拍","<p>坐在船邊用錄影拍河岸房子慢慢經過，手機保持水平、不要跟著船晃。河面平靜時，拍房子和倒影一起入鏡。</p>"]]
+};
 const STOPS=[["台北","12/8"],["杜拜","轉機"],["里約","12/9–11"],["布宜諾斯艾利斯","12/11"],["烏斯懷亞","12/12 登船"],["德瑞克海峽","12/13–14"],["南極半島","12/15–20"],["布宜諾斯艾利斯","12/23–25"],["杜拜","轉機"],["台北","12/27"]];
 const SM=[0,1,2,3,4,5,6,5,7,7,7,8,9];
 const FL=[["EK367","桃園 → 杜拜","12/8 23:00","12/9 04:45","飛行 9h45m"],["EK247","杜拜 → 里約熱內盧","12/9 08:05","15:55","飛行 14h50m"],["EK248","布宜諾斯艾利斯 → 杜拜","12/25 23:00","12/27 00:35","飛行 18h35m"],["EK366","杜拜 → 桃園","12/27 03:40","15:35","飛行 7h55m"]];
@@ -346,6 +369,7 @@ const KNOW=[
 ["冰登陸與衝南極圈","<p>這是本團希望達成的兩個目標，但要看天候與冰況。南極天氣可能 10 分鐘就完全改變，安全永遠第一，請以平常心看待每一次調整。</p>"]
 ];
 const INFO=[
+["拍照與錄影通則","<ul><li>拍電視要看的影片請橫拍；每段 10–20 秒、站穩不晃，比一直拍不停好剪。</li><li>雙手持機、手肘夾緊身體；風大時背對風。</li><li>雪地曝光補償 +1 到 +2，手機把亮度往上拉到雪變白。</li><li>電池放外套內袋保暖；回船艙前相機先裝進夾鏈袋再拿進室內。</li><li>每晚備份一次，記憶卡分天使用，萬一一張壞了損失也小。</li><li>南極沿岸禁止飛空拍機。</li></ul>"],
 ["離線使用（出發前必做）","<p><b>iPhone：</b>用 Safari 打開網址 → 下方「分享」→「加入主畫面」。<br><b>Android：</b>用 Chrome 打開網址 → 右上角 ⋮ →「加到主畫面」或「安裝應用程式」。</p><p>加好後，在有網路時從桌面圖示點開一次，整個網站就會存進手機。之後沒網路也能看，可以開飛航模式測試一次。</p>"],
 ["緊急聯絡","<ul><li>領隊 苗啓誠 <span class='nw'>+886-918-874-150</span></li><li>阿根廷當地：新東方旅行社 <span class='nw'>+54-11-5253-8007</span>；緊急聯絡人 Alicia <span class='nw'>+54-9-11-3059-5759</span></li><li>巴西當地：Liberty Brazil，Carolina <span class='nw'>+55-21-96807-2724</span></li><li>外交部急難救助（全球免付費）<span class='nw'>+886-800-085-095</span></li><li>駐阿根廷台北商務文化辦事處 <span class='nw'>+54-11-5218-2600</span>（Av. de Mayo 654）</li><li>駐巴西台北經濟文化辦事處 <span class='nw'>+55-61-3364-0221</span></li></ul>"],
 ["時差","<p>阿根廷、巴西、船上都比台灣<b>慢 11 小時</b>。例：台灣 20:00 = 當地 09:00。頁面頂端有兩地即時時鐘。</p>"],
@@ -364,6 +388,8 @@ const INFO=[
 const PACK=["護照（效期 6 個月以上）","2 張護照大頭照","護照影本存手機","1–2 張信用卡（VISA / Master）","美元現金 300–500，含小鈔","手機＋充電線","行動電源（1 個，手提）","萬用轉接頭","相機＋記憶卡＋備用電池","防水袋 / 夾鏈袋","發熱衣褲","刷毛長袖","厚毛襪","太陽眼鏡","防曬、保濕、護唇膏","暈船藥（4 天份）","常備藥品、OK 繃","個人藥物與保健食品","泳衣（Spa / 跳水）","一套正式服裝","正式鞋","好走的休閒鞋","城市穿的休閒衣物","隨身盥洗包（交行李那兩晚用）","輕便保暖外套（烏斯懷亞）","室內拖鞋","牙刷牙膏","睡衣","小雨傘（放托運）","零食、杯麵（不含肉）","頸枕、眼罩、耳塞","備用眼鏡 / 隱形眼鏡","行李綁元本束帶與吊牌"];
 
 
+const BULB='<svg class="ic" viewBox="0 0 24 24" aria-label="知識"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
+const CAM='<svg class="ic cam" viewBox="0 0 24 24" aria-label="拍攝建議"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const PL=["出發","→里約","里約","→布宜諾斯","登船","德瑞克","南極半島","德瑞克","下船","布宜諾斯","老虎城","飛行","回家"];
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
@@ -382,11 +408,13 @@ const showDay=(i,scroll)=>{
   const d=DAYS[i],p=DAYS[i-1],n=DAYS[i+1];
   const w=d.s===d.e?"週"+wk(d.s):"週"+wk(d.s)+"–"+wk(d.e);
   $("day").innerHTML=`<div class="dh"><span class="d">${dl(d)}</span><span class="w">${w}</span><span class="pill${i===cur?" r":""}">${i===cur?"今天・":""}${d.n}</span></div>
+  ${DIMG[i]?`<img class="dimg" src="${DIMG[i]}.webp" alt="${d.t}" loading="lazy">`:""}
   <h2 class="dt">${d.t}</h2><p class="sum">${d.sum}</p>
   ${d.w?`<div class="warn">${d.w}</div>`:""}
   <ul class="hl">${d.hl.map(x=>`<li>${x}</li>`).join("")}</ul>
   <dl class="meta"><dt>早餐</dt><dd>${d.m[0]}</dd><dt>午餐</dt><dd>${d.m[1]}</dd><dt>晚餐</dt><dd>${d.m[2]}</dd><dt>住宿</dt><dd>${d.h}</dd></dl>
-  ${d.k.map(k=>`<details class="k"><summary><svg class="ic" viewBox="0 0 24 24" aria-label="知識"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>${k[0]}</summary><div>${k[1]}</div></details>`).join("")}
+  ${d.k.map(k=>`<details class="k"><summary>${BULB}${k[0]}</summary><div>${KIMG[k[0]]?`<img class="kimg" src="${KIMG[k[0]]}.webp" alt="" loading="lazy">`:""}${k[1]}</div></details>`).join("")}
+  ${(PH[i]||[]).map(k=>`<details class="k ph"><summary>${CAM}${k[0]}</summary><div>${k[1]}</div></details>`).join("")}
   <div class="nav"><button type="button" data-go="${i-1}" ${p?"":"disabled"}><small>‹ 前一天</small>${p?dl(p)+" "+PL[i-1]:"—"}</button><button type="button" data-go="${i+1}" ${n?"":"disabled"}><small>後一天 ›</small>${n?dl(n)+" "+PL[i+1]:"—"}</button></div>`;
   for(const b of $("strip").children)b.setAttribute("aria-current",b.dataset.i==i);
   const b=$("strip").children[i];
@@ -403,12 +431,12 @@ document.addEventListener("keydown",e=>{if(!$("v-days").classList.contains("on")
 $("flList").innerHTML=FL.map(f=>{const r=f[1].split(" → "),t3=f[3].includes("/")?f[3]:f[2].split(" ")[0]+" "+f[3];return `<div class="fl"><div class="h"><b>${f[0]}</b><span>${f[4]}</span></div><div class="rt"><div><div class="c">${r[0]}</div><div class="t">${f[2]}</div></div><div class="ar">→</div><div><div class="c">${r[1]}</div><div class="t">${t3}</div></div></div></div>`}).join("");
 $("dine").innerHTML=DINE.map(r=>`<div class="dn"><b>${r[0]}</b><span>Deck ${r[1]}${r[3]?"・"+r[3]+" 席":""}</span><p>${r[2]}</p></div>`).join("");
 $("deck").innerHTML=DECK.map(r=>`<div class="dk"><b>Deck ${r[0]}</b><span>${r[1]}</span></div>`).join("");
-$("acts").innerHTML=ACTS.map(a=>`<div class="dn ac"><b>${a[0]}</b><span style="color:${a[1]==="自費"?"var(--red)":"var(--mut)"}">${a[1]==="自費"?"自費":"船上提供"}</span><p>${a[2]}</p></div>`).join("");
+$("acts").innerHTML=ACTS.map((a,ai)=>`<div class="dn ac"><img class="aimg" src="${AIMG[ai]}.webp" alt="${a[0]}" loading="lazy"><b>${a[0]}</b><span style="color:${a[1]==="自費"?"var(--red)":"var(--mut)"}">${a[1]==="自費"?"自費":"船上提供"}</span><p>${a[2]}</p></div>`).join("");
 $("know").innerHTML=KNOW.map(k=>`<details class="k"><summary>${k[0]}</summary><div>${k[1]}</div></details>`).join("");
 $("infoList").innerHTML=INFO.map((k,i)=>`<details class="k"${i<1?" open":""}><summary>${k[0]}</summary><div>${k[1]}</div></details>`).join("");
 
 let cat="all";
-const drawSp=()=>{$("spList").innerHTML=SP.filter(s=>cat==="all"||s[0]===cat).map(s=>`<div class="sp"><h4>${s[1]}<span>${s[3]}</span></h4><div class="en">${s[2]}</div><p>${s[4]}</p></div>`).join("");
+const drawSp=()=>{$("spList").innerHTML=SP.filter(s=>cat==="all"||s[0]===cat).map(s=>`<div class="sp">${SPIMG[s[2]]?`<img src="${SPIMG[s[2]]}.webp" alt="${s[1]}" loading="lazy">`:""}<h4>${s[1]}<span>${s[3]}</span></h4><div class="en">${s[2]}</div><p>${s[4]}</p></div>`).join("");
   $("flt").innerHTML=Object.keys(CAT).map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${CAT[c]}</button>`).join("")};
 $("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawSp()}});
 drawSp();
