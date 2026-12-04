@@ -82,7 +82,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .strip button[aria-current=true] small{color:#cfe9f5}
 .strip .td{border-color:var(--red);border-width:2px}
 .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:18px}
-.dh .d{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dh .d{font-size:clamp(24px,7vw,32px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
 .dh .w{color:var(--mut);font-weight:700;font-size:15px}
 .pill{font-size:13px;font-weight:700;background:var(--deep);color:#fff;border-radius:20px;padding:1px 9px;white-space:nowrap}
 .pill.r{background:var(--red)}
@@ -439,8 +439,9 @@ const mapCard=m=>{if(!m)return"";const b=MAPS.bases[m.b];return `<figure class="
 const showDay=(i,scroll)=>{
   sel=i;try{sessionStorage.setItem("ant-day",i)}catch(e){}
   const d=DAYS[i],p=DAYS[i-1],n=DAYS[i+1];
-  const w=d.s===d.e?"週"+wk(d.s):"週"+wk(d.s)+"–"+wk(d.e);
-  $("day").innerHTML=`<div class="dh"><span class="d">${dl(d)}</span><span class="w">${w}</span><span class="pill${i===cur?" r":""}">${i===cur?"今天・":""}${d.n}</span></div>
+  const fd=x=>`<span class="nw">${md(x)} (${wk(x)})</span>`;
+  const title=d.s===d.e?fd(d.s):fd(d.s)+" ~ "+fd(d.e);
+  $("day").innerHTML=`<div class="dh"><span class="d">${title}</span><span class="pill${i===cur?" r":""}">${i===cur?"今天・":""}${d.n}</span></div>
   ${DIMG[i]?`<img class="dimg" src="${DIMG[i]}.webp" alt="${d.t}" loading="lazy">`:""}
   <h2 class="dt">${d.t}</h2><p class="sum">${d.sum}</p>
   ${mapCard(MAPS.days[i])}
