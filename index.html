@@ -84,10 +84,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .strip button[aria-current=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .strip button[aria-current=true] small{color:#cfe9f5}
 .strip .td{border-color:var(--red);border-width:2px}
-.dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:18px}
+.dh{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:18px}
 .dh .d{font-size:clamp(24px,7vw,32px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
 .dh .w{color:var(--mut);font-weight:700;font-size:15px}
-.pill{font-size:13px;font-weight:700;background:var(--deep);color:#fff;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.pill{font-size:16px;font-weight:700;background:var(--deep);color:#fff;border-radius:20px;padding:3px 12px;white-space:nowrap;line-height:1.3}
 .pill.r{background:var(--red)}
 .dt{font-size:24px;font-weight:900;margin:14px 0 10px}
 .sum{margin:0 0 10px}
@@ -148,7 +148,9 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .nav b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nav span{display:block;font-size:15px;color:var(--mut)}
 .nav button:last-child{text-align:right}
-.nav small{display:block;color:var(--mut);font-size:13px}
+.nav small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+.nav button:last-child small{justify-content:flex-end}
+.arw{width:24px;height:24px;flex:none;fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .nav button:disabled{opacity:.35}
 </style>
 <main>
@@ -456,7 +458,7 @@ const showDay=(i,scroll)=>{
   <dl class="meta"><dt>早餐</dt><dd>${d.m[0]}</dd><dt>午餐</dt><dd>${d.m[1]}</dd><dt>晚餐</dt><dd>${d.m[2]}</dd><dt>住宿</dt><dd>${d.h}</dd></dl>
   ${d.k.map(k=>`<details class="k"><summary>${BULB}${k[0]}</summary><div>${KIMG[k[0]]?`<img class="kimg" src="${KIMG[k[0]]}.webp" alt="" loading="lazy">`:""}${k[1]}</div></details>`).join("")}
   ${(PH[i]||[]).map(k=>`<details class="k ph"><summary>${CAM}${k[0]}</summary><div>${k[1]}</div></details>`).join("")}
-  <div class="nav"><button type="button" data-go="${i-1}" ${p?"":"disabled"}><small>‹ 前一天</small>${p?`<b>${dl(p)}</b><span>${PL[i-1]}</span>`:"—"}</button><button type="button" data-go="${i+1}" ${n?"":"disabled"}><small>後一天 ›</small>${n?`<b>${dl(n)}</b><span>${PL[i+1]}</span>`:"—"}</button></div>`;
+  <div class="nav"><button type="button" data-go="${i-1}" ${p?"":"disabled"}><small><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>前一天</small>${p?`<b>${dl(p)}</b><span>${PL[i-1]}</span>`:"—"}</button><button type="button" data-go="${i+1}" ${n?"":"disabled"}><small>後一天<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></small>${n?`<b>${dl(n)}</b><span>${PL[i+1]}</span>`:"—"}</button></div>`;
   for(const b of $("strip").children)b.setAttribute("aria-current",b.dataset.i==i);
   const b=$("strip").children[i];
   b.scrollIntoView({block:"nearest",inline:"center"});
